@@ -6,13 +6,19 @@ set -ex
 root_dir=$(cd "$(dirname "$0")/.." && pwd -P)
 cache_dir="$root_dir/cache/skyline"
 
+arch=$(node "$root_dir/tools/parse-config.js" --get-arch "$@")
+skyline_url=$(node "$root_dir/tools/parse-config.js" --get-skyline-url "$@")
+if [ -z "$skyline_url" ]; then
+    echo "当前架构 ($arch) 暂无 Skyline 预编译包，跳过 Skyline 补丁。"
+    exit 0
+fi
+
 if [ -d "$root_dir/resources/app.asar.unpacked" ]; then
     resources="$root_dir/resources/app.asar.unpacked"
 else
     resources="$root_dir/resources/app"
 fi
 
-skyline_url=$(node "$root_dir/tools/parse-config.js" --get-skyline-url)
 archive="$cache_dir/$(basename "$skyline_url")"
 mkdir -p "$cache_dir"
 rm -f "$archive" "$archive.tmp"

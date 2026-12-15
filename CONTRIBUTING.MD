@@ -15,7 +15,7 @@
 ## 二、环境准备
 
 1. Node.js 22 LTS（含 npm/npx）、`7z`；编译 `nodegit` 还需要 `python3 gcc g++ make pkg-config libkrb5-dev libssh2-1-dev openssl` 等，详见 README「自行构建 / 方法1」。
-2. 推荐用 docker 构建（README「方法0」）：`tools/build-with-docker.sh`；本机构建：`./tools/setup-wechat-devtools.sh`。
+2. 推荐用 docker 构建（README「方法0」）：`tools/build-with-docker.sh`（默认宿主架构，arm64 用 `--platform linux/arm64`）；本机构建：`./tools/setup-wechat-devtools.sh`。
 3. `resources/`、`electron/`、`cache/`、`tmp/`、`node_modules` 都不入库（见 `.gitignore`），由脚本下载/生成；**提交 PR 时不要把这些带进来**。
 
 ## 三、构建流程
