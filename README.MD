@@ -94,6 +94,19 @@
     ```
     tools/build-with-docker.sh
     ```
+
+    默认按 Docker 主机架构构建。如需构建其他架构，可用 `--platform` 指定（目前支持 `linux/amd64`、`linux/arm64`）：
+
+    ```shell
+    # 在 x86_64 主机上构建 arm64 版本（需要启用 QEMU binfmt）
+    docker run --privileged --rm tonistiigi/binfmt --install arm64
+    tools/build-with-docker.sh --platform linux/arm64
+
+    # 查看完整用法
+    tools/build-with-docker.sh --help
+    ```
+
+    在 arm64 主机上直接运行 `tools/build-with-docker.sh` 即可。arm64 目前暂无 Skyline 预编译包，构建时会自动跳过 Skyline 补丁。
 5. 在本地项目目录中执行如下的语句，可以安装应用图标（非必须）：
     ```
     ./tools/install-desktop-icon-node

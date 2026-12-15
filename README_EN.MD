@@ -88,6 +88,19 @@ This method has a ~99% success rate; it may fail with unstable networks due to m
     ```
     tools/build-with-docker.sh
     ```
+
+    By default the build matches the Docker host architecture. Use `--platform` to select another supported platform (`linux/amd64` or `linux/arm64`):
+
+    ```shell
+    # Build for arm64 on an x86_64 host (requires QEMU binfmt)
+    docker run --privileged --rm tonistiigi/binfmt --install arm64
+    tools/build-with-docker.sh --platform linux/arm64
+
+    # Show full usage
+    tools/build-with-docker.sh --help
+    ```
+
+    On an arm64 host, `tools/build-with-docker.sh` builds arm64 directly. There is currently no prebuilt Skyline package for arm64, so the Skyline patch is skipped automatically.
 5. (Optional) Run the following command to install the application icon:
     ```
     ./tools/install-desktop-icon-node

@@ -91,6 +91,8 @@ setup_cross_compile() {
     export CFLAGS="$cross_inc"
     export CXXFLAGS="$cross_inc"
     export LDFLAGS="$cross_ldflags"
+    # node-gyp 不会把 --target_arch 传给子构建脚本，nodegit 等依赖通过 npm_config_arch 判断目标架构。
+    export npm_config_arch="$arch"
   fi
 }
 
@@ -261,13 +263,18 @@ if [ -n "$swc_triple" ] && [ -d "$swc_core_dir" ]; then
 else
   notice "跳过 @swc/core 原生绑定：$arch 无官方预编译版本或未安装 @swc/core"
 fi
+npm_install_args=(
+  --ignore-scripts
+  --registry=https://registry.npmmirror.com
+  --nodegit_binary_host_mirror=https://npmmirror.com/mirrors/nodegit/v0.28.0-alpha.36/
+)
+if is_cross_compile; then
+  # 交叉编译时 npm 仍按宿主机架构校验原生包（如 @swc/core-<target>），需要忽略平台校验。
+  npm_install_args+=(--force)
+fi
 (
   cd "${package_dir}/node_modules_tmp"
-  npm install \
-    "${module_packages[@]}" \
-    --ignore-scripts \
-    --registry=https://registry.npmmirror.com \
-    --nodegit_binary_host_mirror=https://npmmirror.com/mirrors/nodegit/v0.28.0-alpha.36/
+  npm install "${module_packages[@]}" "${npm_install_args[@]}"
 )
 
 if has_https_proxy; then

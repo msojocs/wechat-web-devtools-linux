@@ -108,7 +108,11 @@ if (configArg['get-devtools-version']) {
 }
 
 if (configArg['get-skyline-url']) {
-    console.log(config.skyline.template.replace(/\${version}/g, config.skyline.version));
+    const skyline = config.skyline || {};
+    const template = skyline.urls && skyline.urls[configArg.arch];
+    if (template) {
+        console.log(template.replace(/\${version}/g, skyline.version));
+    }
     exit(0);
 }
 

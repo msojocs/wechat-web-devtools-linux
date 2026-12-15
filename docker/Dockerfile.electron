@@ -34,10 +34,11 @@ RUN apt-get update && \
         --slave /usr/bin/g++ g++ /usr/bin/g++-10 && \
     rm -rf /var/lib/apt/lists/*
 
-RUN case "$TARGETARCH" in \
+RUN target_arch="${TARGETARCH:-$(dpkg --print-architecture)}" && \
+    case "$target_arch" in \
         amd64) seven_zip_arch=x64 ;; \
         arm64) seven_zip_arch=arm64 ;; \
-        *) echo "Unsupported build architecture: $TARGETARCH" >&2; exit 1 ;; \
+        *) echo "Unsupported build architecture: $target_arch" >&2; exit 1 ;; \
     esac && \
     mkdir -p /opt/7z && \
     wget -q "https://www.7-zip.org/a/7z2600-linux-${seven_zip_arch}.tar.xz" -O /tmp/7z.tar.xz && \

@@ -136,7 +136,7 @@ if [ $CURRENT_STEP == $INSTALL_REBUILD_SUCCESS ];then
   "$root_dir/tools/fix-skill.sh"
 
   notice "Patching compiler supports"
-  "$root_dir/tools/fix-compiler.sh"
+  "$root_dir/tools/fix-compiler.sh" "$@"
 
   notice "Patching data path"
   "$root_dir/tools/fix-data-path.sh"
@@ -145,7 +145,7 @@ if [ $CURRENT_STEP == $INSTALL_REBUILD_SUCCESS ];then
   "$root_dir/tools/fix-other.sh" $@
 
   notice "Patch Skyline"
-  "$root_dir/tools/patch-skyline.sh"
+  "$root_dir/tools/patch-skyline.sh" "$@"
 fi
 
 success "微信开发者工具安装完毕"
