@@ -2,14 +2,14 @@
     "electron": {
         "urls": {
             "x64": {
-                "version": "36.6.0",
+                "version": "37.10.3",
                 "template": "https://github.com/electron/electron/releases/download/v${version}/electron-v${version}-linux-x64.zip"
             }
         }
     },
     "node": {
         "versions": {
-            "x64": "22.16.0",
+            "x64": "22.21.1",
             "loongarch64": "18.20.4",
             "arm64": "16.13.1"
         }
