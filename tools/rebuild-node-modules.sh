@@ -161,13 +161,6 @@ root_dir=$(cd "$(dirname "$0")/.." && pwd -P)
 $root_dir/tools/asar-helper.sh unpack
 package_dir="$root_dir/resources/app"
 
-# Electron 37 的 V8 不允许代理为目标上不存在的 arguments/caller 报告不可配置的描述符。
-# 直接查询代理目标，保留旧版 V8 的属性，并让新版 V8 正确报告属性缺失。
-lazy_import="$package_dir/node_modules/licia/lazyImport.js"
-if [ -f "$lazy_import" ]; then
-  sed -i 's/case"arguments":case"caller":return createDescriptor(0,0,0,null);/case"arguments":case"caller":return Object.getOwnPropertyDescriptor(e,r);/' "$lazy_import"
-fi
-
 # TODO: 兼容python2.7的命令
 PY_VERSION=$(python -V 2>&1 | awk '{print $2}' | awk -F '.' '{print $1}')
 if [ "$PY_VERSION" != "2" ]; then

@@ -141,6 +141,9 @@ if [ $CURRENT_STEP == $INSTALL_REBUILD_SUCCESS ];then
   notice "Patching data path"
   "$root_dir/tools/fix-data-path.sh"
 
+  notice "Patching lazyImport compatibility"
+  "$root_dir/tools/fix-lazy-import.sh"
+
   notice "Patching Other"
   "$root_dir/tools/fix-other.sh" $@
 
